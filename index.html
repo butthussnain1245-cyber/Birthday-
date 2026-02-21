@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sumaiyan ❤️</title>
+
+<style>
+*{box-sizing:border-box;}
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+.container{display:none;padding:20px;max-width:700px;animation:fadeIn 1.2s ease;}
+.active{display:block;}
+h1{font-size:2.2em;}
+p{font-size:1.1em;line-height:1.8;}
+button{
+    margin-top:20px;
+    padding:14px 30px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4b6e;
+    font-weight:bold;
+    cursor:pointer;
+}
+input{
+    padding:12px;
+    border-radius:20px;
+    border:none;
+    text-align:center;
+    font-size:1em;
+    margin-top:15px;
+}
+.name{
+    font-size:3em;
+    font-weight:bold;
+    text-shadow:0 0 20px pink;
+    animation:glow 2s infinite alternate;
+}
+img{width:200px;margin-top:15px;border-radius:20px;}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:scale(0.9);}
+    to{opacity:1;transform:scale(1);}
+}
+@keyframes glow{
+    from{text-shadow:0 0 10px #fff;}
+    to{text-shadow:0 0 30px #ffd1dc;}
+}
+
+/* Hearts */
+.heart{position:fixed;bottom:-10px;animation:float 6s linear infinite;}
+@keyframes float{
+    from{transform:translateY(0);opacity:1;}
+    to{transform:translateY(-100vh);opacity:0;}
+}
+
+/* Confetti */
+.confetti{position:fixed;width:8px;height:8px;animation:fall 4s linear infinite;}
+@keyframes fall{
+    from{transform:translateY(-10px);}
+    to{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div class="container active" id="screen0">
+<h1>🔒 Private Surprise</h1>
+
+<img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+
+<p>This page is only for someone very special ❤️</p>
+
+<input type="password" id="pass" placeholder="Enter Password">
+
+<button onclick="checkPass()">Unlock 💖</button>
+<button id="nextBtn" onclick="stepFlow()" style="display:none;">Continue ➜</button>
+
+<p id="stepText"></p>
+</div>
+
+<!-- SCREEN 1 -->
+<div class="container" id="screen1">
+<h1>Hey You 🌸</h1>
+
+<img src="https://media.giphy.com/media/3oz8xIsloV7zOmt81G/giphy.gif">
+
+<p>
+This is not a normal birthday wish…  
+It’s something made with care, warmth,  
+and a little bit of code ✨
+</p>
+
+<button onclick="nextScreen(1)">Continue 🌙</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="container" id="screen2">
+<h1>This is for…</h1>
+
+<div class="name">SUMAIYAN ❤️</div>
+
+<img src="https://media.giphy.com/media/26BRuo6sLetdllPAQ/giphy.gif">
+
+<p>
+Someone truly special…  
+someone whose presence makes ordinary moments feel beautiful 💖
+</p>
+
+<button onclick="nextScreen(2)">Open Surprise 🎁</button>
+</div>
+
+<!-- FINAL SCREEN -->
+<div class="container" id="screen3">
+<h1>🎂 Happy Birthday SUMAIYAN 🎂</h1>
+
+<img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+
+<p>
+<strong>Happy 16th Birthday 🌙✨</strong>
+<br><br>
+Today you step into a new chapter of life,  
+where dreams begin to feel closer,  
+and the future quietly starts calling your name.  
+Sixteen is not just a number —  
+it’s the age of hopes, courage, and beautiful beginnings.
+<br><br>
+You have a heart that feels deeply  
+and a soul that shines in the softest ways.  
+May Allah guide every step you take,  
+protect your innocence,  
+and fill your life with light, knowledge, and success.
+<br><br>
+May your coming years be filled with confidence, peace,  
+smiles that never fade,  
+and achievements that make you proud of who you are becoming.
+<br><br>
+No matter where life takes you,  
+never forget how special, kind, and strong you truly are.
+<br><br>
+Stay gentle, stay brave,  
+and never stop believing in yourself 🌸
+<br><br>
+Wishing you a very happy and blessed birthday, Sumaiyan 💖  
+May your future be as beautiful as your heart.
+</p>
+</div>
+
+<script>
+let steps=0;
+
+function checkPass(){
+    if(document.getElementById("pass").value==="2126"){
+        nextBtn.style.display="inline-block";
+        stepText.innerText="Password accepted 💖 Click continue";
+    }else alert("Wrong password 👀");
+}
+
+function stepFlow(){
+    steps++;
+    if(steps===1) stepText.innerText="Hmm… are you really the one? 🤔";
+    else if(steps===2) stepText.innerText="Almost there… one more click 💫";
+    else if(steps===3){ nextScreen(0); startHearts(); }
+}
+
+function nextScreen(n){
+    document.getElementById("screen"+n).classList.remove("active");
+    document.getElementById("screen"+(n+1)).classList.add("active");
+    if(n+1===3) startConfetti();
+}
+
+function startHearts(){
+    setInterval(()=>{
+        let h=document.createElement("div");
+        h.className="heart";
+        h.innerHTML="❤️";
+        h.style.left=Math.random()*100+"vw";
+        h.style.fontSize=Math.random()*20+15+"px";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),6000);
+    },400);
+}
+
+function startConfetti(){
+    for(let i=0;i<80;i++){
+        let c=document.createElement("div");
+        c.className="confetti";
+        c.style.left=Math.random()*100+"vw";
+        c.style.background=`hsl(${Math.random()*360},100%,80%)`;
+        c.style.animationDuration=Math.random()*3+2+"s";
+        document.body.appendChild(c);
+    }
+}
+</script>
+
+</body>
+</html>
